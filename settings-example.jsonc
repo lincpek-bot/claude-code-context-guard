@@ -1,0 +1,25 @@
+// Example settings to add to ~/.claude/settings.json
+// Merge these into your existing settings — don't replace the whole file
+{
+  "autoCompactWindow": 150000,
+
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+
+  "hooks": {
+    "PreCompact": [
+      {
+        "matcher": "auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay /System/Library/Sounds/Sosumi.aiff && osascript -e 'display notification \"Context at compaction threshold — /compact manually if needed\" with title \"⚠️ Claude Compacting\"'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
